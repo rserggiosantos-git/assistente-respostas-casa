@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistente de Respostas - Casa Goiânia R$ 495k</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fafafa;
+      transition: all 150ms;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #0066cc;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: 1px solid #0066cc;
+      border-radius: 8px;
+      background: #0066cc;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 150ms;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    button:hover {
+      background: #0052a3;
+      border-color: #0052a3;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.secondary {
+      background: white;
+      color: #0066cc;
+      border-color: #0066cc;
+    }
+
+    button.secondary:hover {
+      background: #f0f5ff;
+    }
+
+    .response-box {
+      background: #f9f9f9;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      display: none;
+      animation: slideIn 200ms ease-out;
+    }
+
+    .response-box.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .response-title {
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .response-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #222;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      border: 2px solid #0066cc;
+      margin-bottom: 15px;
+      min-height: 150px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      resize: vertical;
+    }
+
+    .response-text:focus {
+      outline: none;
+      border-color: #0052a3;
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+    }
+
+    .loading {
+      font-size: 13px;
+      color: #666;
+      font-style: italic;
+      margin-top: 15px;
+    }
+
+    .success {
+      color: #27ae60;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .error {
+      color: #e74c3c;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #0066cc;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .tab {
+      padding: 12px 16px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 14px;
+      color: #666;
+      border-bottom: 3px solid transparent;
+      font-weight: 600;
+      transition: all 150ms;
+    }
+
+    .tab.active {
+      color: #0066cc;
+      border-bottom-color: #0066cc;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>Assistente de Respostas</h2>
+
+      <div style="background: #f0f7ff; border-left: 4px solid #0066cc; padding: 12px; margin-bottom: 20px; border-radius: 6px; font-size: 13px;">
+        <strong style="color: #0066cc;">Referência rápida:</strong><br>
+        Setor Estrela Dalva, Região Noroeste, Goiânia | R$ 495k | 3 qts + 1 suíte | Renda ~R$ 3.500/mês | Próximo Shopping Passeio das Águas
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('novo')">Novo contato</button>
+        <button class="tab" onclick="switchTab('registro')">Registrar no Sheets</button>
+      </div>
+
+      <div id="novo" class="tab-content active">
+        <div class="form-group">
+          <label>Nome do prospect (opcional)</label>
+          <input type="text" id="prospectName" placeholder="Ex: João Silva">
+        </div>
+
+        <div class="form-group">
+          <label>Mensagem que ele enviou *</label>
+          <textarea id="prospectMessage" placeholder="Cole aqui exatamente o que o prospect mandou..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Qual é o interesse dele? *</label>
+          <select id="interestType">
+            <option value="">Selecione...</option>
+            <option value="generic">Interesse genérico (só clicou no anúncio)</option>
+            <option value="morar">Quer MORAR na casa</option>
+            <option value="investimento">Quer INVESTIMENTO/ALUGAR</option>
+            <option value="flip">Quer COMPRAR e REVENDER</option>
+            <option value="duvida">Mandou uma DÚVIDA específica</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Em qual passo da conversa vocês estão? *</label>
+          <select id="conversationStep">
+            <option value="">Selecione...</option>
+            <option value="step1">Passo 1: Validar interesse</option>
+            <option value="step2">Passo 2: Qualificar</option>
+            <option value="step3">Passo 3: Confirmar agendamento</option>
+            <option value="objecao">Uma OBJEÇÃO</option>
+          </select>
+        </div>
+
+        <div class="button-group">
+          <button onclick="generateResponse()">Gerar resposta</button>
+          <button class="secondary" onclick="clearForm()">Limpar</button>
+        </div>
+
+        <div id="responseBox" class="response-box">
+          <div id="stepInfo"></div>
+          <div class="response-title">Sua resposta (edite se precisar):</div>
+          <textarea id="responseText" class="response-text"></textarea>
+          <div class="button-group">
+            <button onclick="copyResponse()">Copiar para WhatsApp</button>
+            <button class="secondary" onclick="showRegistroTab()">Registrar contato</button>
+          </div>
+          <p id="copyStatus"></p>
+        </div>
+
+        <div id="loadingBox" class="loading" style="display: none;">
+          Gerando resposta inteligente... isto pode levar alguns segundos.
+        </div>
+      </div>
+
+      <div id="registro" class="tab-content">
+        <p style="color: #666; font-size: 14px; margin-bottom: 15px;">
+          Preencha os dados do contato para seu Google Sheets.
+        </p>
+
+        <div class="form-group">
+          <label>Nome *</label>
+          <input type="text" id="regName" placeholder="Nome do prospect">
+        </div>
+
+        <div class="form-group">
+          <label>Telefone/WhatsApp *</label>
+          <input type="text" id="regPhone" placeholder="11 99999-9999">
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de interesse *</label>
+          <select id="regInterest">
+            <option value="">Selecione...</option>
+            <option value="Morador">Morador</option>
+            <option value="Investidor (aluguel)">Investidor (aluguel)</option>
+            <option value="Investidor (flip)">Investidor (revender)</option>
+            <option value="Dúvida">Dúvida</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Fase da negociação *</label>
+          <select id="regPhase">
+            <option value="">Selecione...</option>
+            <option value="Contato inicial">Contato inicial</option>
+            <option value="Qualificação">Qualificação</option>
+            <option value="Agendamento">Agendamento confirmado</option>
+            <option value="Visita realizada">Visita realizada</option>
+            <option value="Negociação">Negociação</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Notas (opcional)</label>
+          <textarea id="regNotes" placeholder="Qualquer detalhe importante..."></textarea>
+        </div>
+
+        <div class="button-group">
+          <button onclick="generateSheetCode()">Gerar código para Sheets</button>
+        </div>
+
+        <div id="sheetCode" style="display: none; margin-top: 20px;">
+          <div class="response-title">Cole isto em uma nova linha do seu Google Sheets:</div>
+          <div id="sheetData" class="response-text" style="font-size: 13px; font-family: monospace;"></div>
+          <button onclick="copySheetCode()">Copiar dados</button>
+          <p id="sheetStatus"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Proxy seguro (Vercel) — guarda a chave da Anthropic no servidor.
+    // O site (GitHub Pages) nunca vê nem carrega a chave; só chama esta URL.
+    const PROXY_URL = 'https://assistente-respostas-casa-api-rserggiosantos-8365s-projects.vercel.app/api/generate';
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    async function generateResponse() {
+      const name = document.getElementById('prospectName').value || 'Prospect';
+      const message = document.getElementById('prospectMessage').value.trim();
+      const interest = document.getElementById('interestType').value;
+      const step = document.getElementById('conversationStep').value;
+
+      if (!message || !interest || !step) {
+        alert('Preencha: Mensagem, Interesse e Passo da conversa');
+        return;
+      }
+
+      const loading = document.getElementById('loadingBox');
+      const responseBox = document.getElementById('responseBox');
+      loading.style.display = 'block';
+      responseBox.classList.remove('active');
+
+      const prompt = `Você é um especialista em vendas imobiliária. Gere UMA resposta breve (máximo 3-4 linhas) para um prospect seguindo rigorosamente este script:
+
+IMÓVEL:
+- Localização: Setor Estrela Dalva, Região Noroeste, Goiânia
+- Preço: R$ 495.000 (3 quartos + 1 suíte, garagem 2 carros, área de churrasco)
+- Renda de aluguel: R$ 3.500/mês + taxa condomínio R$ 300/mês
+- Ponto positivo: Próximo Shopping Passeio das Águas
+
+INFORMAÇÕES DO PROSPECT:
+- Nome: ${name}
+- Interesse: ${interest}
+- Passo: ${step}
+- Mensagem dele: "${message}"
+
+REGRAS:
+1. Máximo 3-4 linhas (pareça real no WhatsApp)
+2. UMA pergunta específica apenas
+3. Nunca submisso, nunca peça desculpas
+4. Linguagem natural e direta
+5. Se agendamento: ofereça 2 horários específicos (quinta ou sexta de manhã)
+6. Se objeção de região: reforce que é Noroeste consolidado, próximo Shopping Passeio das Águas
+
+Responda APENAS com a mensagem, sem explicações adicionais.`;
+
+      try {
+        const response = await fetch(PROXY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt })
+        });
+
+        const data = await response.json();
+        loading.style.display = 'none';
+
+        if (response.ok && data.text) {
+          document.getElementById('responseText').value = data.text;
+          document.getElementById('stepInfo').innerHTML = `<div class="step-badge">Passo: ${step}</div>`;
+          responseBox.classList.add('active');
+          document.getElementById('regName').value = name;
+        } else {
+          alert(data.error || 'Erro ao gerar resposta. Tente novamente.');
+        }
+      } catch (err) {
+        loading.style.display = 'none';
+        alert('Erro: Verifique sua conexão com internet');
+        console.error(err);
+      }
+    }
+
+    function copyResponse() {
+      const text = document.getElementById('responseText').value;
+      navigator.clipboard.writeText(text).then(() => {
+        const status = document.getElementById('copyStatus');
+        status.textContent = '✓ Copiado! Cole no WhatsApp';
+        status.className = 'success';
+        setTimeout(() => { status.textContent = ''; }, 3000);
+      });
+    }
+
+    function showRegistroTab() {
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(t => t.classList.remove('active'));
+      tabs[1].classList.add('active');
+      document.getElementById('novo').classList.remove('active');
+      document.getElementById('registro').classList.add('active');
+    }
+
+    function generateSheetCode() {
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const interest = document.getElementById('regInterest').value;
+      const phase = document.getElementById('regPhase').value;
+      const notes = document.getElementById('regNotes').value.trim();
+      const date = new Date().toLocaleDateString('pt-BR');
+
+      if (!name || !phone || !interest || !phase) {
+        alert('Preencha: Nome, Telefone, Interesse e Fase');
+        return;
+      }
+
+      const sheetRow = `${date}\t${name}\t${phone}\t${interest}\t${phase}\t${notes}`;
+      document.getElementById('sheetData').textContent = sheetRow;
+      document.getElementById('sheetCode').style.display = 'block';
+    }
+
+    function copySheetCode() {
+      const code = document.getElementById('sheetData').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const status = document.getElementById('sheetStatus');
+        status.textContent = '✓ Copiado! Abra seu Sheets e cole em uma nova linha';
+        status.className = 'success';
+        setTimeout(() => { status.textContent = ''; }, 3000);
+      });
+    }
+
+    function clearForm() {
+      document.getElementById('prospectName').value = '';
+      document.getElementById('prospectMessage').value = '';
+      document.getElementById('interestType').value = '';
+      document.getElementById('conversationStep').value = '';
+      document.getElementById('responseBox').classList.remove('active');
+    }
+  </script>
+</body>
+</html>
